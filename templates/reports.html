@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #e8e0f5;
+            color: #211747;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #625b76;
+            margin-bottom: 30px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(30, 20, 60, 0.12);
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin-top: 0;
+            color: #211747;
+            border-bottom: 2px solid #ded5f2;
+            padding-bottom: 12px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid #eeeaf5;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .value {
+            font-weight: bold;
+            color: #6040a5;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 12px 25px;
+            background: #33205f;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-button:hover {
+            background: #6040a5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Reports Management</h1>
+    <p class="subtitle">College Management System - Overall Reports</p>
+
+    <div class="report-grid">
+
+        <div class="card">
+            <h2>Student Report</h2>
+            <div class="item">
+                <span>Total Students</span>
+                <span class="value">{{ total_students }}</span>
+            </div>
+            <div class="item">
+                <span>Total Courses</span>
+                <span class="value">{{ total_courses }}</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Attendance Report</h2>
+            <div class="item">
+                <span>Total Records</span>
+                <span class="value">{{ total_attendance }}</span>
+            </div>
+            <div class="item">
+                <span>Present</span>
+                <span class="value">{{ present_count }}</span>
+            </div>
+            <div class="item">
+                <span>Absent</span>
+                <span class="value">{{ absent_count }}</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Fees Report</h2>
+            <div class="item">
+                <span>Total Fees</span>
+                <span class="value">₹{{ "%.2f"|format(total_fee) }}</span>
+            </div>
+            <div class="item">
+                <span>Amount Paid</span>
+                <span class="value">₹{{ "%.2f"|format(total_paid) }}</span>
+            </div>
+            <div class="item">
+                <span>Pending Fees</span>
+                <span class="value">₹{{ "%.2f"|format(pending_fee) }}</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Examination Report</h2>
+            <div class="item">
+                <span>Total Examinations</span>
+                <span class="value">{{ total_examinations }}</span>
+            </div>
+            <div class="item">
+                <span>Total Results</span>
+                <span class="value">{{ total_results }}</span>
+            </div>
+            <div class="item">
+                <span>Passed</span>
+                <span class="value">{{ passed_students }}</span>
+            </div>
+            <div class="item">
+                <span>Failed</span>
+                <span class="value">{{ failed_students }}</span>
+            </div>
+        </div>
+
+    </div>
+    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 30px;">
+
+    <a href="{{ url_for('download_reports') }}"
+       style="padding: 12px 22px;
+              background: #6040a5;
+              color: white;
+              text-decoration: none;
+              border-radius: 8px;">
+        Download Reports (CSV)
+    </a>
+
+    <a href="{{ url_for('home') }}" class="back-button"
+       style="margin: 0;">
+        Back to Dashboard
+    </a>
+
+</div>
+
+
+</body>
+</html>

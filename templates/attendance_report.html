@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Percentage Report</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="main-content">
+
+    <h1>Attendance Percentage Report</h1>
+
+    <p>View individual student attendance performance.</p>
+
+    <br>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Total Days</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Percentage</th>
+        </tr>
+
+        {% for student in records %}
+
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>{{ student[4] }}</td>
+            <td>{{ student[5] }}</td>
+
+            <td>
+                <strong>{{ student[6] }}%</strong>
+
+                {% if student[6] < 75 %}
+                    <span style="color:red;">Low Attendance</span>
+                {% else %}
+                    <span style="color:green;">Good</span>
+                {% endif %}
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7">No student records available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <div class="back-home-section">
+        <a href="/" class="back-home-btn">back to Home</a>
+    </div>
+
+</main>
+
+</body>
+</html>

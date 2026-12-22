@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student Result</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1edff;
+            color: #26345c;
+        }
+
+        .card {
+            background: white;
+            max-width: 550px;
+            margin: 70px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #5146a5;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button, .btn {
+            background: #5146a5;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        button:hover, .btn:hover {
+            background: #342b7c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h2>Edit Student Result</h2>
+
+        <p><strong>Student:</strong> {{ result[1] }}</p>
+        <p><strong>Examination:</strong> {{ result[2] }}</p>
+        <p><strong>Maximum Marks:</strong> {{ result[3] }}</p>
+
+        <form method="POST">
+
+            <label>Marks Obtained</label>
+
+            <input type="number"
+                   name="marks_obtained"
+                   value="{{ result[4] }}"
+                   min="0"
+                   max="{{ result[3] }}"
+                   step="0.01"
+                   required>
+
+            <button type="submit">Update Result</button>
+
+            <a href="{{ url_for('results') }}" class="btn">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

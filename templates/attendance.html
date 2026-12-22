@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .attendance-tabs {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .attendance-tabs button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #e8eaf6;
+            color: #26356b;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .attendance-tabs button.active {
+            background: #3949ab;
+            color: white;
+        }
+
+        .attendance-content {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        .attendance-content.active {
+            display: block;
+        }
+
+        .attendance-content table {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .attendance-content form {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="main-content">
+
+    <h1>Attendance</h1>
+    <p>Manage daily attendance and student attendance reports.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- TABS -->
+    <div class="attendance-tabs">
+
+        <button type="button" class="{% if active_tab == 'daily' %}active{% endif %}"
+        onclick="showTab('daily', this)">
+            Daily Attendance
+        </button>
+
+        <button type="button" class="{% if active_tab == 'percentage' %}active{% endif %}"
+        onclick="showTab('percentage', this)">
+            Percentage Report
+        </button>
+
+        <button type="button" class="{% if active_tab == 'monthly' %}active{% endif %}"
+        onclick="showTab('monthly', this)">
+            Monthly Report
+        </button>
+
+    </div>
+
+
+    <!-- DAILY ATTENDANCE -->
+    <section id="daily" class="attendance-content {% if active_tab == 'daily' %}active{% endif %}">
+
+        <h2>Daily Attendance</h2>
+        <p>Mark daily student attendance.</p>
+
+        <form method="POST">
+
+            <input type="hidden" name="action" value="save_attendance">
+
+            <label>Select Date:</label>
+
+            <input type="date"
+                   name="attendance_date"
+                   value="{{ selected_date }}"
+                   required>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for student in records %}
+                <tr>
+                    <td>{{ student[0] }}</td>
+                    <td>{{ student[1] }}</td>
+                    <td>{{ student[2] }}</td>
+
+                    <td>
+                        <select name="status_{{ student[0] }}" required>
+                            <option value="Present"
+                            {% if student[3] == 'Present' %}selected{% endif %}>
+                                Present
+                            </option>
+
+                            <option value="Absent"
+                            {% if student[3] == 'Absent' %}selected{% endif %}>
+                                Absent
+                            </option>
+                        </select>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="4">No students available.</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <br>
+            <button type="submit">Save Attendance</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- PERCENTAGE REPORT -->
+    <section id="percentage" class="attendance-content {% if active_tab == 'percentage' %}active{% endif %}">
+
+        <h2>Attendance Percentage Report</h2>
+        <p>View individual student attendance performance.</p>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Course</th>
+                <th>Total Days</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Percentage</th>
+            </tr>
+
+            {% for student in percentage_records %}
+            <tr>
+                <td>{{ student[0] }}</td>
+                <td>{{ student[1] }}</td>
+                <td>{{ student[2] }}</td>
+                <td>{{ student[3] }}</td>
+                <td>{{ student[4] }}</td>
+                <td>{{ student[5] }}</td>
+                <td>
+                    <strong>{{ student[6] }}%</strong>
+
+                    {% if student[6] < 75 %}
+                        <span style="color:red;">Low Attendance</span>
+                    {% else %}
+                        <span style="color:green;">Good</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="7">No student records available.</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </section>
+
+
+    <!-- MONTHLY REPORT -->
+    <section id="monthly" class="attendance-content {% if active_tab == 'monthly' %}active{% endif %}">
+
+        <h2>Monthly Attendance Report</h2>
+        <p>View student attendance month by month.</p>
+
+        <form method="POST">
+
+            <input type="hidden" name="action" value="monthly_report">
+
+            <label>Select Month:</label>
+
+            <select name="month">
+                {% for m in range(1, 13) %}
+                    <option value="{{ '%02d'|format(m) }}"
+                    {% if selected_month == '%02d'|format(m) %}selected{% endif %}>
+                        {{ ['January', 'February', 'March', 'April',
+                        'May', 'June', 'July', 'August', 'September',
+                        'October', 'November', 'December'][m-1] }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Select Year:</label>
+
+            <input type="number" name="year"
+                   value="{{ selected_year }}" required>
+
+            <button type="submit">Generate Report</button>
+
+        </form>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Course</th>
+                <th>Total Days</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Percentage</th>
+                <th>Status</th>
+            </tr>
+
+            {% for student in monthly_records %}
+            <tr>
+                <td>{{ student[0] }}</td>
+                <td>{{ student[1] }}</td>
+                <td>{{ student[2] }}</td>
+                <td>{{ student[3] }}</td>
+                <td>{{ student[4] }}</td>
+                <td>{{ student[5] }}</td>
+                <td>{{ student[6] }}%</td>
+
+                <td>
+                    {% if student[6] < 75 %}
+                        <span style="color:red;">Low Attendance</span>
+                    {% else %}
+                        <span style="color:green;">Good</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="8">No students available.</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </section>
+
+    <br>
+
+    <div class="back-home-section">
+        <a href="/" class="back-home-btn">Back to Home</a>
+    </div>
+
+</main>
+
+<script>
+    function showTab(tabName, button) {
+
+        document.querySelectorAll(".attendance-content")
+            .forEach(section => section.classList.remove("active"));
+
+        document.querySelectorAll(".attendance-tabs button")
+            .forEach(btn => btn.classList.remove("active"));
+
+        document.getElementById(tabName).classList.add("active");
+
+        button.classList.add("active");
+    }
+</script>
+
+</body>
+</html>

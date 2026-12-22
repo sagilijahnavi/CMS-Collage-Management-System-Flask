@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="main-content course-page">
+
+        <h1>Course Management</h1>
+
+        <!-- Add Course -->
+
+        <section class="form-section">
+
+            <h2>Add New Course</h2>
+
+            <form action="/courses" method="POST">
+
+                <input type="text"
+                name="course_name"
+                placeholder="Course Name"
+                required>
+
+                <input type="text"
+                name="duration"
+                placeholder="Duration (Example: 4 Years)"
+                required>
+
+                <textarea name="description"
+                placeholder="Course Description"
+                required></textarea>
+
+                <button type="submit">Add Course</button>
+
+            </form>
+
+        </section>
+
+        <!-- Search Course -->
+
+        <section>
+
+            <h2>Search Courses</h2>
+
+            <form action="/courses" method="GET">
+
+                <input type="text"
+                name="search"
+                placeholder="Search Course Name">
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </section>
+
+        <!-- Course List -->
+
+        <section>
+
+            <h2>All Courses</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Course Name</th>
+                        <th>Duration</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for course in courses %}
+
+                    <tr>
+                        <td>{{ course[0] }}</td>
+                        <td>{{ course[1] }}</td>
+                        <td>{{ course[2] }}</td>
+                        <td>{{ course[3] }}</td>
+
+                        <td>
+                            <a href="/edit-course/{{ course[0] }}">Edit</a>
+
+                            <form action="/delete-course/{{ course[0] }}"
+                            method="POST">
+
+                                <button type="submit">Delete</button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <div class="back-home-section">
+            <a href="/" class="back-home-btn">Back to Home</a>
+        </div>
+
+    </main>
+
+</body>
+</html>

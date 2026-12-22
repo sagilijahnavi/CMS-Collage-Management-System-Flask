@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Examination</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="main-content course-page">
+
+        <h2>Edit Examination</h2>
+
+        {% if exam %}
+
+        <form method="POST">
+
+            <label>Examination Name</label>
+            <input type="text"
+                   name="exam_name"
+                   value="{{ exam[1] }}"
+                   required>
+
+            <label>Subject</label>
+            <input type="text"
+                   name="subject"
+                   value="{{ exam[2] }}"
+                   required>
+
+            <label>Examination Date</label>
+            <input type="date"
+                   name="exam_date"
+                   value="{{ exam[3] }}"
+                   required>
+
+            <label>Maximum Marks</label>
+            <input type="number"
+                   name="max_marks"
+                   value="{{ exam[4] }}"
+                   min="1"
+                   required>
+
+            <button type="submit">Update Examination</button>
+
+        </form>
+
+        {% else %}
+
+        <p>Examination record not found.</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="{{ url_for('examinations') }}" class="back-home-btn">
+            Back to Examinations
+        </a>
+
+    </main>
+
+</body>
+</html>

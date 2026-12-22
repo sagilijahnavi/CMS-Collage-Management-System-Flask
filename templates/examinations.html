@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Examination Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body {
+            background-color: #d8c7f0;
+        }
+
+        .exam-page {
+            max-width: 1110px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .exam-page h2 {
+            color: #303f78;
+            margin-bottom: 18px;
+        }
+
+        .exam-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 13px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .exam-card h3 {
+            color: #303f78;
+            margin-bottom: 18px;
+        }
+
+        .exam-card input {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        .exam-card button {
+            background: #4b59a8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .exam-card button:hover {
+            background: #303f78;
+        }
+
+        .exam-card table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .exam-card th {
+            background: #303f78;
+            color: white;
+            padding: 13px;
+        }
+
+        .exam-card td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .exam-card a {
+            color: #4b59a8;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .exam-home {
+            display: block;
+            width: fit-content;
+            margin: 25px auto;
+            background: #2864e8;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .exam-page {
+                padding: 15px;
+            }
+
+            .exam-card {
+                overflow-x: auto;
+            }
+
+            .exam-card input {
+                width: 90%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="exam-page">
+
+        <h2>Examination Management</h2>
+
+        <!-- Add Examination -->
+
+        <section class="exam-card">
+
+            <h3>Add New Examination</h3>
+
+            <form method="POST" action="{{ url_for('examinations') }}">
+
+                <input type="text"
+                       name="exam_name"
+                       placeholder="Examination Name"
+                       required>
+
+                <input type="text"
+                       name="subject"
+                       placeholder="Subject"
+                       required>
+
+                <input type="date"
+                       name="exam_date"
+                       required>
+
+                <input type="number"
+                       name="max_marks"
+                       placeholder="Maximum Marks"
+                       min="1"
+                       required>
+
+                <button type="submit">Add Examination</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Search Examination -->
+
+        <section class="exam-card">
+
+            <h3>Search Examination Records</h3>
+
+            <form method="GET" action="{{ url_for('examinations') }}">
+
+                <input type="text"
+                       name="search"
+                       placeholder="Search Examination Name">
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Examination Records -->
+
+        <section class="exam-card">
+
+            <h3>All Examination Records</h3>
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Exam Name</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Maximum Marks</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for exam in exams %}
+
+                <tr>
+
+                    <td>{{ exam[0] }}</td>
+                    <td>{{ exam[1] }}</td>
+                    <td>{{ exam[2] }}</td>
+                    <td>{{ exam[3] }}</td>
+                    <td>{{ exam[4] }}</td>
+
+                    <td>
+
+                        <a href="{{ url_for('edit_examination', exam_id=exam[0]) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('remove_examination', exam_id=exam[0]) }}"
+                              style="display:inline;">
+
+                            <button type="submit">Delete</button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </section>
+
+
+        <a href="/" class="exam-home">Back to Home</a>
+
+    </main>
+
+</body>
+</html>

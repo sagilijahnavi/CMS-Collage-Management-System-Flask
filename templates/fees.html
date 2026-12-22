@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fees Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="main-content course-page">
+
+    <h1>Fees Management</h1>
+
+    <!-- Add Student Fees -->
+
+    <section>
+
+        <h2>Add Student Fees</h2>
+
+        <form action="/fees" method="POST">
+
+            <input type="number" name="student_id"
+            placeholder="Student ID" min="1" required>
+
+            <input type="number" name="total_fee"
+            placeholder="Total Fee" min="0.01" step="0.01" required>
+
+            <input type="number" name="amount_paid"
+            placeholder="Amount Paid" min="0" step="0.01" required>
+
+            <input type="date" name="due_date" required>
+
+            <button type="submit">Add Fee</button>
+
+        </form>
+
+    </section>
+
+    <!-- Search Fees -->
+
+    <section>
+
+        <h2>Search Fee Records</h2>
+
+        <form action="/fees" method="GET">
+
+            <input type="text" name="search"
+            placeholder="Search Student Name">
+
+            <button type="submit">Search</button>
+
+        </form>
+
+    </section>
+
+    <!-- All Fee Records -->
+
+    <section>
+
+        <h2>All Fee Records</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Total Fee</th>
+                    <th>Amount Paid</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for fee in fees %}
+
+                <tr>
+                    <td>{{ fee[0] }}</td>
+                    <td>{{ fee[1] }}</td>
+                    <td>{{ fee[2] }}</td>
+                    <td>{{ fee[3] }}</td>
+                    <td>{{ fee[4] }}</td>
+                    <td>{{ fee[5] }}</td>
+
+                    <td>
+                        <a href="/edit-fee/{{ fee[0] }}">Edit</a>
+
+                        <form action="/delete-fee/{{ fee[0] }}"
+                        method="POST">
+
+                            <button type="submit">Delete</button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <div class="back-home-section">
+        <a href="/" class="back-home-btn">Back to Home</a>
+    </div>
+
+</main>
+
+</body>
+</html>

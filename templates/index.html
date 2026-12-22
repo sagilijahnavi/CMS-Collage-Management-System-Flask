@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Management System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>CMS</h2>
+                <p>College Portal</p>
+            </div>
+
+            <nav>
+                <a href="#dashboard" class="active">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#students">
+                    <span class="nav-icon">🎓</span>
+                    <span class="nav-text">Student Management</span>
+                </a>
+                <a href="{{ url_for('attendance') }}">
+                    <span class="nav-icon">📅</span>
+                    <span class="nav-text">Attendance</span>
+                </a>
+                <a href="#courses">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">Courses</span>
+                </a>
+                <a href="#reports">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Reports</span>
+                </a>
+                <a href="/dashboard">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Dashboard Statistics</span>
+                </a>
+                <a href="/courses">
+                    <span class="nav-icon">📖</span>
+                    <span class="nav-text">Course Management</span>
+                </a>
+                <a href="{{ url_for('results') }}">
+                    <span class="nav-icon">📝</span>
+
+                    <span class="nav-text">Results Management</span>
+                </a>
+                <a href="{{ url_for('timetable') }}">
+                    <span class="nav-icon">🗓️</span>
+                    <span class="nav-text">Timetable Management</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>College Administration</p>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+           <!-- Top Header -->
+            <header class="topbar">
+                
+                <div>
+                    <h1>College Management System</h1>
+                    <p>Welcome to your administration dashboard</p>
+                </div>
+            </header>
+
+
+            <!-- Dashboard -->
+
+            <section id="dashboard">
+
+                <h2>Dashboard Overview</h2>
+
+                <p class="subtitle">
+                    Manage your college activities in one place.
+                </p>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <p>{{ total_students }}</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Attendance</h3>
+                        <p>{{ present_today }}</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Courses</h3>
+                        <p>{{ total_courses }}</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Student Management -->
+
+            <section id="students" class="content-section">
+
+                <h2>Student Management</h2>
+
+                <div class="student-form">
+
+                    <h3>Add New Student</h3>
+
+                    <form method="POST">
+
+                        <input type="text" name="name"
+                        placeholder="Student Name" required>
+
+                        <input type="number" name="age"
+                        placeholder="Student Age" min="1" required>
+
+                        <input type="email" name="email"
+                        placeholder="Student Email" required>
+
+                        <input type="text" name="course"
+                        placeholder="Student Course" required>
+
+                        <button type="submit">Add Student</button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Messages -->
+
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <p class="message">{{ message }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+
+                <!-- Search -->
+
+                <h3 class="records-heading">Student Records</h3>
+
+                <form action="/search" method="GET" class="search-form">
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Search student by name"
+                        required
+                    >
+
+                    <button type="submit">Search</button>
+
+                    <a href="/">View All</a>
+
+                </form>
+
+
+                <!-- Student Table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for student in students %}
+
+                            <tr>
+
+                                <td>{{ student[0] }}</td>
+                                <td>{{ student[1] }}</td>
+                                <td>{{ student[2] }}</td>
+                                <td>{{ student[3] }}</td>
+                                <td>{{ student[4] }}</td>
+
+                                <td>
+
+                                    <!-- View Profile -->
+
+                                    <a class="view-btn"
+                                    href="{{ url_for('view_student', student_id=student[0]) }}">
+                                        View Profile
+                                    </a>
+
+                                    <!-- Edit -->
+
+                                    <a class="edit-btn"
+                                    href="{{ url_for('edit_student', student_id=student[0]) }}">
+                                        Edit
+                                    </a>
+
+                                    <!-- Delete -->
+
+                                    <form
+                                    action="{{ url_for('remove_student', student_id=student[0]) }}"
+                                    method="POST"
+                                    class="delete-form">
+
+                                        <button type="submit"
+                                        class="delete-btn"
+                                        onclick="return confirm('Are you sure you want to delete this student?')">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="6">
+                                    No student records found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+            <!-- Attendance -->
+             <section id="attendance" class="future-section">
+                <h2>Attendance</h2>
+                <p>Manage daily student attendance and attendance reports.</p>
+                <a href="/attendance" class="back-home-btn">
+                    Open Attendance
+                </a>
+            </section>
+
+            <!-- Course Management -->
+
+            <section id="courses" class="future-section">
+
+                <h2>Course </h2>
+
+                <p>Manage all college courses in one place.</p>
+
+                <a href="/courses" class="back-home-btn">
+                    Open Course 
+                </a>
+
+            </section>
+            <!-- Faculty Management -->
+             <section id="faculty" class="future-section">
+                <h2>Faculty </h2>
+                <p>Manage faculty details, departments and designations.</p>
+
+                <a href="/faculty" class="back-home-btn">
+                    Open Faculty 
+                </a>
+            </section>
+            
+            <!-- Fees Management -->
+             <section id="fees" class="future-section">
+                <h2>Fees </h2>
+                <p>Manage student fees, payments and pending dues.</p>
+                <a href="/fees" class="back-home-btn">
+                    Open Fees 
+                </a>
+            </section>
+            <!-- Examination Management -->
+             <section id="examinations" class="future-section">
+                <h2>Examination </h2>
+                <p>Manage examinations, subjects, dates and maximum marks.</p>
+                <a href="/examinations" class="back-home-btn">
+                    Open Examination 
+                </a>
+            </section>
+            
+            <!-- Results Management -->
+             <section id="results" class="future-section">
+                <h2>Results </h2>
+                <p>Manage student examination results, marks and grades.</p>
+                <a href="/results" class="back-home-btn">
+                    Open Results 
+                </a>
+            </section>
+            <!-- Timetable Management -->
+             <section id="timetable" class="future-section">
+
+                <h2>Timetable </h2>
+                <p>
+                    Manage weekly class schedules, subjects,
+                    faculty members and class timings.
+                </p>
+                <a href="{{ url_for('timetable') }}" class="back-home-btn">
+                    Open Timetable 
+                </a>
+            </section>
+            <!-- Reports -->
+             <section id="reports" class="future-section">
+                
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <h2>Reports</h2>
+                        <p>View student, attendance, fees and examination reports.</p>
+                    </div>
+                    <a href="{{ url_for('reports') }}"
+                        style="background: #2864e8;
+                            color: white;
+                            padding: 12px 22px;
+                            text-decoration: none;
+                            border-radius: 8px;
+                            display: inline-block;">
+                         View Reports
+                    </a>
+                </div>
+            </section>
+            
+             
+
+            <!-- Logout Button -->
+             <div style="width: 100%; text-align: center; margin: 25px 0; clear: both;">
+                <a href="{{ url_for('logout') }}"
+                    style="display: inline-block;
+                        background: #6254a5;
+                        color: white;
+                        padding: 12px 30px;
+                        border-radius: 8px;
+                        text-decoration: none;
+                        font-weight: bold;">
+                        Logout
+                </a>
+            </div>
+            <!-- Footer -->
+             <footer>
+                <p>
+                    College Management System |
+                    Developed with Python and Flask
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

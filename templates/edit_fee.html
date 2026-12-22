@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Fee</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="main-content course-page">
+
+        <h2>Edit Fee Details</h2>
+
+        {% if fee %}
+
+        <form method="POST">
+
+            <label>Total Fee</label>
+            <input type="number"
+                   value="{{ fee[2] }}"
+                   readonly>
+
+            <label>Amount Paid</label>
+            <input type="number"
+                   name="amount_paid"
+                   value="{{ fee[3] }}"
+                   min="0"
+                   step="0.01"
+                   required>
+
+            <button type="submit">Update Fee</button>
+
+        </form>
+
+        {% else %}
+
+        <p>Fee record not found.</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="{{ url_for('fees') }}" class="back-home-btn">
+            Back to Fees
+        </a>
+
+    </main>
+
+</body>
+</html>

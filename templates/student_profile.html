@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="main-content profile-page">
+
+        <div class="profile-header">
+            <div class="profile-icon">👤</div>
+            <h1>{{ student[1] }}</h1>
+            <p>Student Profile</p>
+        </div>
+
+        <div class="profile-card">
+
+            <p><strong>Student ID:</strong> {{ student[0] }}</p>
+            <p><strong>Name:</strong> {{ student[1] }}</p>
+            <p><strong>Age:</strong> {{ student[2] }}</p>
+            <p><strong>Email:</strong> {{ student[3] }}</p>
+            <p><strong>Course:</strong> {{ student[4] }}</p>
+
+        </div>
+
+        <div class="back-home-section">
+            <a href="/" class="back-home-btn">Back to Home</a>
+        </div>
+
+    </main>
+
+</body>
+</html>

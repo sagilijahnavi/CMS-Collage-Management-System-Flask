@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Timetable</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0edff;
+            padding: 30px;
+            color: #252b45;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #5145a5;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button, .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            background: #6554c0;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .back-btn:hover {
+            background: #44358f;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Edit Timetable</h1>
+
+        <form method="POST">
+
+            <label>Course</label>
+            <input type="text" name="course"
+                   value="{{ item[1] }}" required>
+
+            <label>Subject</label>
+            <input type="text" name="subject"
+                   value="{{ item[2] }}" required>
+
+            <label>Faculty</label>
+            <input type="text" name="faculty"
+                   value="{{ item[3] }}" required>
+
+            <label>Day</label>
+            <select name="day" required>
+                {% for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+                    <option value="{{ day }}"
+                        {% if item[4] == day %}selected{% endif %}>
+                        {{ day }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Start Time</label>
+            <input type="time" name="start_time"
+                   value="{{ item[5] }}" required>
+
+            <label>End Time</label>
+            <input type="time" name="end_time"
+                   value="{{ item[6] }}" required>
+
+            <button type="submit">Update Timetable</button>
+
+            <a href="{{ url_for('timetable') }}" class="back-btn">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

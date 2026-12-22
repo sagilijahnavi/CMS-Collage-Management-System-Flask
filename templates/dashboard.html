@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Statistics</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="main-content">
+
+    <h1>Dashboard Statistics</h1>
+    <p>Overview of student and attendance information.</p>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2>{{ statistics[0] }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Present Today</h3>
+            <h2>{{ statistics[1] }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Absent Today</h3>
+            <h2>{{ statistics[2] }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Average Attendance</h3>
+            <h2>{{ statistics[3] }}%</h2>
+        </div>
+
+    </div>
+
+    <div class="back-home-section">
+        <a href="/" class="back-home-btn">Back to Home</a>
+    </div>
+
+   
+
+</main>
+
+</body>
+</html>
